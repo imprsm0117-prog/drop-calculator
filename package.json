@@ -1,0 +1,7 @@
+{
+  "name": "drop-calc",
+  "private": true,
+  "scripts": {
+    "test": "node test/calc.test.js"
+  }
+}

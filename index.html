@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="下跌計算器">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#f2f6f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#102021" media="(prefers-color-scheme: dark)">
+  <title>下跌計算器</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="manifest" href="./manifest.json">
+  <script src="./calc.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>下跌計算器</h1>
+    <form id="calc-form" novalidate>
+      <label for="base">輸入基準數字</label>
+      <div class="form-controls">
+        <input id="base" type="text" inputmode="decimal" autocomplete="off"
+          placeholder="輸入數字，例如 167 或 12.35" aria-describedby="error">
+        <button type="submit">計算</button>
+      </div>
+      <p id="error" role="alert" hidden></p>
+    </form>
+
+    <section aria-label="計算結果">
+      <div class="result-bar">
+        <div class="result-summary">
+          <p id="base-value" aria-live="polite">基準數字：—</p>
+          <span id="stale-notice" role="status" aria-live="polite"></span>
+        </div>
+        <button id="copy" type="button" disabled>複製整張表</button>
+      </div>
+      <table id="drop-table" aria-label="下跌計算結果" hidden>
+        <thead>
+          <tr><th scope="col">下跌幅度</th><th scope="col">剩餘數值</th><th scope="col">減少數值</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+    <div id="toast" role="status" aria-atomic="true"></div>
+  </main>
+</body>
+</html>
